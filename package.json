@@ -1,0 +1,15 @@
+{
+  "name": "courier-shipment-tracking",
+  "version": "1.0.0",
+  "description": "Mini DBMS Project - Courier Shipment Tracking with Multi-Stage State Transitions",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.0",
+    "cors": "^2.8.5"
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courier Shipment Tracking</title>
+  <link rel="icon" href="data:," />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">&#9776;</div>
+      <span class="brand-text">CourierTrack</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">&#9632;</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="track">
+        <span class="nav-icon">&#128269;</span>
+        <span class="nav-label">Track Shipment</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="create">
+        <span class="nav-icon">&#43;</span>
+        <span class="nav-label">New Shipment</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="transitions">
+        <span class="nav-icon">&#8634;</span>
+        <span class="nav-label">State Machine</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">&#9776;</button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-badge">DBMS Mini Project</div>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="tab-content active">
+      <!-- Stats Row -->
+      <div class="stats-row" id="statsRow"></div>
+      <!-- Shipments Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2>All Shipments</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="shipmentsTable">
+            <thead>
+              <tr>
+                <th>Tracking #</th>
+                <th>Sender</th>
+                <th>Receiver</th>
+                <th>Destination</th>
+                <th>Weight</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="shipmentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Shipment -->
+    <section id="track" class="tab-content">
+      <div class="track-hero">
+        <h2>Track Your Shipment</h2>
+        <p>Enter a tracking number to view real-time status and full delivery timeline.</p>
+        <div class="search-box">
+          <input type="text" id="trackingInput" placeholder="Enter Tracking Number (e.g., TRK100001)" />
+          <button id="trackBtn">Track</button>
+        </div>
+      </div>
+      <div id="trackResult"></div>
+    </section>
+
+    <!-- Create Shipment -->
+    <section id="create" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>Create New Shipment</h2>
+        </div>
+        <form id="createForm" class="form-grid">
+          <div class="form-group">
+            <label>Tracking Number</label>
+            <input type="text" id="cTracking" required placeholder="TRKxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>Sender</label>
+            <select id="cSender" required></select>
+          </div>
+          <div class="form-group">
+            <label>Receiver Name</label>
+            <input type="text" id="cReceiver" required placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label>Receiver Phone</label>
+            <input type="text" id="cPhone" placeholder="Phone number" />
+          </div>
+          <div class="form-group full-width">
+            <label>Receiver Address</label>
+            <textarea id="cAddress" rows="2" required placeholder="Full delivery address"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="cWeight" step="0.01" min="0" required placeholder="0.00" />
+          </div>
+          <div class="form-group full-width" style="align-items:flex-end">
+            <button type="submit" class="btn-primary">Create Shipment</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- State Transitions -->
+    <section id="transitions" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>State Machine — Valid Transitions</h2>
+        </div>
+        <div id="transitionsGraph" class="transitions-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
